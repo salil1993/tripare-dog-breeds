@@ -1,0 +1,17 @@
+           TOTAL PSS:   127840            TOTAL RSS:   196076       TOTAL SWAP PSS:      301
+Applications Graphics Acceleration Info:
+Uptime: 3729600 Realtime: 3729600
+
+** Graphics info for pid 13785 [com.tripare.dogbreeds] **
+
+Stats since: 3727005225401ns
+Total frames rendered: 58
+Janky frames: 41 (70.69%)
+Janky frames (legacy): 55 (94.83%)
+50th percentile: 69ms
+90th percentile: 133ms
+95th percentile: 150ms
+99th percentile: 150ms
+Number Missed Vsync: 16
+Number High input latency: 20
+Number Slow UI thread: 26

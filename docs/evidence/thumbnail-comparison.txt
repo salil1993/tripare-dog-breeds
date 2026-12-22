@@ -1,0 +1,84 @@
+OnePlus CPH2467, Android 15, release APKs
+base a47022f9a57d03d3cc8771f04c611f5e6ff9105d8f1ad5f1bf3bb983f7293efa
+after and repeat 0b109e707cd78542d86618728bf8b6730b4c9486fb6aa1e529b66d5663942b22
+base
+start TOTAL PSS:   130058            TOTAL RSS:   231412       TOTAL SWAP PSS:      685
+end TOTAL PSS:   145278            TOTAL RSS:   250184       TOTAL SWAP PSS:     3457
+Sequence 1
+Uptime: 289989644 Realtime: 638477190
+Stats since: 289987035926302ns
+Total frames rendered: 201
+Janky frames: 13 (6.47%)
+50th percentile: 10ms
+95th percentile: 19ms
+           TOTAL PSS:   132620            TOTAL RSS:   239788       TOTAL SWAP PSS:      351
+Sequence 2
+Uptime: 289992829 Realtime: 638480376
+Stats since: 289990321135312ns
+Total frames rendered: 200
+Janky frames: 7 (3.50%)
+50th percentile: 10ms
+95th percentile: 17ms
+           TOTAL PSS:   138055            TOTAL RSS:   245320       TOTAL SWAP PSS:     1088
+Sequence 3
+Uptime: 289995517 Realtime: 638483063
+Stats since: 289993416909842ns
+Total frames rendered: 178
+Janky frames: 4 (2.25%)
+50th percentile: 10ms
+95th percentile: 18ms
+           TOTAL PSS:   142586            TOTAL RSS:   248416       TOTAL SWAP PSS:     2525
+after
+start TOTAL PSS:   143873            TOTAL RSS:   251472       TOTAL SWAP PSS:      680
+end TOTAL PSS:   162130            TOTAL RSS:   276216       TOTAL SWAP PSS:      132
+Sequence 1
+Uptime: 290059199 Realtime: 638546745
+Stats since: 290057266453463ns
+Total frames rendered: 163
+Janky frames: 3 (1.84%)
+50th percentile: 13ms
+95th percentile: 20ms
+           TOTAL PSS:   147648            TOTAL RSS:   260360       TOTAL SWAP PSS:      132
+Sequence 2
+Uptime: 290061352 Realtime: 638548898
+Stats since: 290059411036275ns
+Total frames rendered: 174
+Janky frames: 2 (1.15%)
+50th percentile: 12ms
+95th percentile: 17ms
+           TOTAL PSS:   153477            TOTAL RSS:   267396       TOTAL SWAP PSS:      132
+Sequence 3
+Uptime: 290063514 Realtime: 638551061
+Stats since: 290061568767211ns
+Total frames rendered: 172
+Janky frames: 3 (1.74%)
+50th percentile: 11ms
+95th percentile: 17ms
+           TOTAL PSS:   155951            TOTAL RSS:   269984       TOTAL SWAP PSS:      132
+repeat
+start TOTAL PSS:   144659            TOTAL RSS:   252140       TOTAL SWAP PSS:      811
+end TOTAL PSS:   159100            TOTAL RSS:   273544       TOTAL SWAP PSS:      136
+Sequence 1
+Uptime: 290074791 Realtime: 638562338
+Stats since: 290072853183353ns
+Total frames rendered: 163
+Janky frames: 2 (1.23%)
+50th percentile: 13ms
+95th percentile: 19ms
+           TOTAL PSS:   148846            TOTAL RSS:   261636       TOTAL SWAP PSS:      136
+Sequence 2
+Uptime: 290076888 Realtime: 638564434
+Stats since: 290074953685800ns
+Total frames rendered: 173
+Janky frames: 1 (0.58%)
+50th percentile: 12ms
+95th percentile: 17ms
+           TOTAL PSS:   155241            TOTAL RSS:   269244       TOTAL SWAP PSS:      136
+Sequence 3
+Uptime: 290079020 Realtime: 638566567
+Stats since: 290077085658508ns
+Total frames rendered: 173
+Janky frames: 1 (0.58%)
+50th percentile: 12ms
+95th percentile: 17ms
+           TOTAL PSS:   158822            TOTAL RSS:   272928       TOTAL SWAP PSS:      136
