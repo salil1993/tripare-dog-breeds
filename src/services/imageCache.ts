@@ -1,4 +1,5 @@
 import { Directory, File, Paths } from 'expo-file-system';
+import { Platform } from 'react-native';
 import { ImageVariant } from '../api/types';
 import { ENV } from '../config/env';
 import { queueWrite, writeTransaction } from '../db/writeQueue';
@@ -260,7 +261,8 @@ export const imageCacheService = {
     variant: ImageVariant,
     maxBytes: number = ENV.imageCacheMaxBytes
   ): Promise<string | null> {
-    if (!url || maxBytes <= 0) return null;
+    // expo-file-system has no web support; the browser caches remote images itself.
+    if (Platform.OS === 'web' || !url || maxBytes <= 0) return null;
 
     const existing = await this.getCachedUri(url);
     if (existing) return existing;
@@ -310,6 +312,8 @@ export const imageCacheService = {
       onProgress?: (cached: number, total: number) => void;
     } = {}
   ): Promise<{ cachedCount: number }> {
+    if (Platform.OS === 'web') return { cachedCount: 0 };
+
     const concurrency = options.concurrency ?? 2;
     const maxBytes = options.maxBytes ?? ENV.imageCacheMaxBytes;
     const clean = urls.filter((u) => u.length > 0);

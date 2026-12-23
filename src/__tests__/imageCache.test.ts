@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import {
   CachedImageRecord,
   computeEvictionCandidates,
@@ -313,5 +314,25 @@ describe('Bounded LRU image cache', () => {
     const afterStats = await imageCacheService.getCacheStats();
     expect(afterStats.totalBytes).toBeLessThanOrEqual(cap50);
     expect(mockFileStore.size).toBe(afterStats.entryCount);
+  });
+});
+
+describe('image cache on web', () => {
+  it('skips the file cache so images load from their URLs', async () => {
+    const os = jest.replaceProperty(Platform, 'OS', 'web');
+    const { File } = jest.requireMock('expo-file-system');
+    const download = jest.spyOn(File, 'downloadFileAsync');
+    try {
+      await expect(
+        imageCacheService.ensureCached('https://example.com/web.jpg', 'thumb')
+      ).resolves.toBeNull();
+      await expect(
+        imageCacheService.prefetchThumbnails(['https://example.com/web.jpg'])
+      ).resolves.toEqual({ cachedCount: 0 });
+      expect(download).not.toHaveBeenCalled();
+    } finally {
+      download.mockRestore();
+      os.restore();
+    }
   });
 });

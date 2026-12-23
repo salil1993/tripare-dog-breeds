@@ -1,4 +1,5 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
+import { Platform } from 'react-native';
 
 // Exclusive transactions use their own connections. WAL permits concurrent reads,
 // but catalog, detail, metadata and image writes still share one SQLite writer.
@@ -12,7 +13,11 @@ export function queueWrite<T>(write: () => Promise<T>): Promise<T> {
 
 export function writeTransaction(
   db: SQLiteDatabase,
-  task: Parameters<SQLiteDatabase['withExclusiveTransactionAsync']>[0]
+  task: (txn: SQLiteDatabase) => Promise<void>
 ): Promise<void> {
-  return queueWrite(() => db.withExclusiveTransactionAsync(task));
+  return queueWrite(() => {
+    // Web has no exclusive transactions. The queue still keeps our writes out of each other's way.
+    if (Platform.OS === 'web') return db.withTransactionAsync(() => task(db));
+    return db.withExclusiveTransactionAsync(task);
+  });
 }
