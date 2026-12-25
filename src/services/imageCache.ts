@@ -1,4 +1,5 @@
 import { Directory, File, Paths } from 'expo-file-system';
+import { Platform } from 'react-native';
 import { ImageVariant } from '../api/types';
 import { ENV } from '../config/env';
 import { queueWrite, writeTransaction } from '../db/writeQueue';
@@ -91,6 +92,9 @@ export const computeEvictionCandidates = (
 
   return toEvict;
 };
+
+// expo-file-system has no web implementation; web streams remotely and relies on the browser cache.
+const DISK_CACHE_SUPPORTED = Platform.OS !== 'web';
 
 const CACHE_DIR_NAME = 'dog-image-cache';
 const inFlightDownloads = new Map<string, Promise<string | null>>();
@@ -210,6 +214,7 @@ const admitFileUnderLock = async (
 
 export const imageCacheService = {
   async removeMissingThumbnails(): Promise<void> {
+    if (!DISK_CACHE_SUPPORTED) return;
     await enqueueAdmission(async () => {
       const db = await getDatabase();
       const rows = await db.getAllAsync<{ url: string; local_path: string }>(
@@ -229,7 +234,7 @@ export const imageCacheService = {
   },
 
   async getCachedUri(url: string): Promise<string | null> {
-    if (!url) return null;
+    if (!url || !DISK_CACHE_SUPPORTED) return null;
     try {
       const db = await getDatabase();
       const row = await db.getFirstAsync<CachedImageRow>(
@@ -260,7 +265,7 @@ export const imageCacheService = {
     variant: ImageVariant,
     maxBytes: number = ENV.imageCacheMaxBytes
   ): Promise<string | null> {
-    if (!url || maxBytes <= 0) return null;
+    if (!url || maxBytes <= 0 || !DISK_CACHE_SUPPORTED) return null;
 
     const existing = await this.getCachedUri(url);
     if (existing) return existing;
@@ -354,6 +359,7 @@ export const imageCacheService = {
   },
 
   async clearCache(): Promise<void> {
+    if (!DISK_CACHE_SUPPORTED) return;
     await enqueueAdmission(async () => {
       const db = await getDatabase();
       await queueWrite(() => db.runAsync('DELETE FROM cached_images'));
