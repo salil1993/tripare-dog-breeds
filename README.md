@@ -1,6 +1,46 @@
-# Dog Breed Explorer (Tripare AI)
+<h1 align="center">🐕 Dog Breed Explorer</h1>
 
-Offline-first React Native + TypeScript mobile application for browsing, searching, and filtering all **283 dog breeds** across **9 kennel groups** from the [Dog API v2](https://dogapi.dog/docs/api-v2).
+<p align="center">
+  <strong>Offline-first React Native + TypeScript app</strong> for browsing, searching and filtering
+  all <strong>283 dog breeds</strong> across <strong>9 kennel groups</strong> from the
+  <a href="https://dogapi.dog/docs/api-v2">Dog API v2</a>.
+</p>
+
+<p align="center">
+  <a href="https://github.com/salil1993/tripare-dog-breeds/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/salil1993/tripare-dog-breeds/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="React Native" src="https://img.shields.io/badge/React_Native-0.88-61DAFB?logo=react&logoColor=white">
+  <img alt="Expo" src="https://img.shields.io/badge/Expo-58-000020?logo=expo&logoColor=white">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-green">
+</p>
+
+<p align="center">
+  <img src="docs/evidence/final-list.png" alt="Breed list" width="230">
+  <img src="assets/screenshots/02-breed-list-dark.png" alt="Dark mode" width="230">
+  <img src="docs/evidence/traits.png" alt="Breed traits" width="230">
+</p>
+
+## Features
+
+- **Works offline** – SQLite cache hydrates the list instantly, even with no network.
+- **Resilient sync** – 6 paginated requests with retry, exponential backoff and partial-failure recovery.
+- **Fast list** – FlashList v2 with sticky group headers, grouped by kennel group.
+- **Search and multi-select filters** – debounced search, group, size, coat, hypoallergenic, temperament and trait scores.
+- **Breed detail** – Overview, Traits (11 visual scales) and Gallery with attribution.
+- **Smart image cache** – 50 MB bounded LRU with thumb → medium → large upgrades.
+- **Light, dark and system themes**, with error boundaries around major features.
+
+## Tech Stack
+
+| Area | Choice |
+| --- | --- |
+| Framework | React Native 0.88, Expo 58, Expo Router (typed routes) |
+| Language | TypeScript (strict, no `any`) |
+| State | Zustand (normalized store) |
+| Storage | expo-sqlite (WAL mode) |
+| Data fetching | Custom sync engine, React Query for detail refresh |
+| Lists / images | FlashList v2, expo-image |
+| Quality | Jest, ESLint, GitHub Actions CI |
 
 ---
 
@@ -75,3 +115,33 @@ See the [performance report](docs/PERFORMANCE.md) for the package breakdown, tes
 | Detail: Traits (11 Visual Scales) | Detail: Gallery & Attribution | Offline Mode Banner |
 | :---: | :---: | :---: |
 | ![Breed Detail Traits](docs/evidence/traits.png) | ![Breed Detail Gallery](docs/evidence/gallery.png) | ![Offline Banner](docs/evidence/offline-list.png) |
+
+---
+
+## Project Structure
+
+```
+src/
+  api/         Dog API client, retry/backoff, runtime type guards and mappers
+  db/          SQLite schema, repository and serialized write queue
+  services/    syncEngine and imageCache
+  store/       Zustand store (normalized breeds and groups)
+  hooks/       Filtering, network sync, debounce
+  components/  List rows, filter modal, banners, detail tabs
+  screens/     Breed list and breed detail screens
+  utils/       Filtering and formatting helpers
+  __tests__/   Jest suites
+docs/          Architecture, decisions, performance report and evidence
+```
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Technical decisions and trade-offs](docs/DECISIONS.md)
+- [Performance report](docs/PERFORMANCE.md)
+
+## Author
+
+Built by **[Salil Samdarshy](https://github.com/salil1993)** · [LinkedIn](https://www.linkedin.com/in/saliljha1993/) · [Portfolio](https://salil1993.netlify.app)
+
+Released under the [MIT License](LICENSE).
