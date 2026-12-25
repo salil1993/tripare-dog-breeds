@@ -48,3 +48,6 @@ yarn-error.*
 
 # Local Claude tooling config
 .claude/
+
+# Test coverage
+coverage/
