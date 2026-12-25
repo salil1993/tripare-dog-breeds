@@ -15,9 +15,10 @@
 </p>
 
 <p align="center">
-  <img src="docs/evidence/final-list.png" alt="Breed list" width="230">
-  <img src="assets/screenshots/02-breed-list-dark.png" alt="Dark mode" width="230">
-  <img src="docs/evidence/traits.png" alt="Breed traits" width="230">
+  <img src="docs/evidence/final-list.png" alt="Breed list on Android" width="180">
+  <img src="assets/screenshots/11-ios-simulator.png" alt="Breed list on iOS" width="180">
+  <img src="assets/screenshots/02-breed-list-dark.png" alt="Dark mode" width="180">
+  <img src="docs/evidence/traits.png" alt="Breed traits" width="180">
 </p>
 
 ## Features
@@ -46,18 +47,19 @@
 
 ## Quick Start
 
-Use Node 22.14, npm, and a configured Android SDK with an emulator or macOS with Xcode and an iOS simulator. The native commands build and install the app. First-run time depends on available SDKs and dependency caches.
+Use Node 22.14 (`nvm use` reads `.nvmrc`), npm, and a configured Android SDK with an emulator or macOS with Xcode and an iOS simulator. The native commands build and install the app. First-run time depends on available SDKs and dependency caches.
 
 ```bash
 npm install
 cp .env.example .env
-npm run android   # or: npm run ios
+npm run android   # or: npm run ios, or: npm run web
 ```
 
 ### Verification Commands
 
 ```bash
-npm test          # Run the Jest suites
+npm test          # Run the Jest suites (60 tests)
+npm run test:coverage # Same, with a coverage report (~72% statements)
 npm run typecheck # TypeScript strict check (no any)
 npm run lint      # ESLint + React hooks & no-explicit-any rules
 ```
@@ -102,7 +104,7 @@ See the [performance report](docs/PERFORMANCE.md) for the package breakdown, tes
 
 - Android and iOS Hermes exports measured **2.63 MiB** and **2.64 MiB**.
 - On a physical OnePlus CPH2467 running Android 15, three cached launches accepted input within **1.49 seconds**. Six-swipe runs averaged **76.6–84.5 rendered frames/s**.
-- **Memory remains above target.** The latest [thumbnail tests](docs/PERFORMANCE.md) sampled up to **158.3 MiB** after scrolling. An earlier run reached **184.7 MiB** during thumbnail downloads. Native iOS execution remains unverified.
+- **Memory remains above target.** The latest [thumbnail tests](docs/PERFORMANCE.md) sampled up to **158.3 MiB** after scrolling. An earlier run reached **184.7 MiB** during thumbnail downloads. The app builds, syncs all 283 breeds and renders on an iOS simulator (iPhone 18 Pro, iOS 27); native iOS profiling has not been done.
 
 ---
 

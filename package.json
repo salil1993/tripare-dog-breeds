@@ -1,6 +1,22 @@
 {
   "name": "tripare-dog-breeds",
   "version": "1.0.0",
+  "description": "Offline-first React Native + TypeScript app to browse, search and filter 283 dog breeds.",
+  "author": "Salil Samdarshy",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/salil1993/tripare-dog-breeds.git"
+  },
+  "keywords": [
+    "react-native",
+    "expo",
+    "typescript",
+    "offline-first",
+    "sqlite",
+    "zustand",
+    "flashlist"
+  ],
   "main": "expo-router/entry",
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",
@@ -46,7 +62,8 @@
     "web": "expo start --web",
     "test": "jest",
     "lint": "expo lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:coverage": "jest --coverage"
   },
   "private": true
 }
