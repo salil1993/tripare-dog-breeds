@@ -141,6 +141,7 @@ docs/          Architecture, decisions, performance report and evidence
 - [Architecture](docs/ARCHITECTURE.md)
 - [Technical decisions and trade-offs](docs/DECISIONS.md)
 - [Performance report](docs/PERFORMANCE.md)
+- [Contributing guide](CONTRIBUTING.md) and [Changelog](CHANGELOG.md)
 
 ## Author
 
