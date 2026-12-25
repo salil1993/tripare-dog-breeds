@@ -24,6 +24,7 @@ import { noteListScroll } from '../services/imageCache';
 import { syncEngine } from '../services/syncEngine';
 import { ThemePreference, useBreedStore } from '../store/useBreedStore';
 import { BreedListItem } from '../utils/filtering';
+// SORT-3a: use this import instead ->  import { BreedListItem, SortOrder } from '../utils/filtering';
 import { formatTitleCase } from '../utils/formatters';
 
 const NEXT_THEME: Record<ThemePreference, ThemePreference> = {
@@ -43,6 +44,8 @@ export const BreedListScreen: React.FC = () => {
   const { retryBootstrap } = useBootstrapRecovery();
   const [filterModalVisible, setFilterModalVisible] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
+  // SORT-3b: uncomment
+  // const [sortOrder, setSortOrder] = useState<SortOrder>('asc');
 
   const hydrated = useBreedStore((s) => s.hydrated);
   const storageError = useBreedStore((s) => s.storageError);
@@ -66,7 +69,7 @@ export const BreedListScreen: React.FC = () => {
     activeFilterCount,
     groups,
     popularTemperaments,
-  } = useFilteredBreeds();
+  } = useFilteredBreeds(/* SORT-3c: sortOrder */);
 
   const stickyHeaderIndices = useMemo(() => {
     const indices: number[] = [];
@@ -266,6 +269,29 @@ export const BreedListScreen: React.FC = () => {
           activeFilterCount={activeFilterCount}
           onOpenFilters={() => setFilterModalVisible(true)}
         />
+
+        {/* SORT-3d: uncomment the A-Z / Z-A toggle
+        <View style={{ paddingHorizontal: 12, paddingBottom: 6, flexDirection: 'row' }}>
+          <Pressable
+            onPress={() => setSortOrder((o) => (o === 'asc' ? 'desc' : 'asc'))}
+            style={[
+              styles.themeBtn,
+              { backgroundColor: theme.colors.surface, borderColor: theme.colors.border },
+            ]}
+            accessibilityRole="button"
+            accessibilityLabel={`Sort order: ${sortOrder === 'asc' ? 'A to Z' : 'Z to A'}. Tap to switch.`}
+          >
+            <Ionicons
+              name={sortOrder === 'asc' ? 'arrow-down-outline' : 'arrow-up-outline'}
+              size={16}
+              color={theme.colors.textPrimary}
+            />
+            <Text style={[styles.themeBtnText, { color: theme.colors.textSecondary }]}>
+              {sortOrder === 'asc' ? 'A–Z' : 'Z–A'}
+            </Text>
+          </Pressable>
+        </View>
+        */}
 
         {activeFilterCount > 0 && (
           <View style={styles.activeFiltersWrap}>

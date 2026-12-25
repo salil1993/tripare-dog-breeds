@@ -4,6 +4,9 @@ export type BreedListItem =
   | { type: 'header'; id: string; groupId: string; groupName: string; count: number }
   | { type: 'breed'; id: string; breed: BreedSummary };
 
+// SORT-1a: uncomment (type used by the hook + screen)
+// export type SortOrder = 'asc' | 'desc';
+
 export const DEFAULT_FILTERS: BreedFilters = {
   searchQuery: '',
   groupIds: [],
@@ -119,7 +122,10 @@ export const buildGroupedBreedList = (
   breeds: readonly BreedSummary[],
   groups: readonly BreedGroup[],
   filters: BreedFilters
+  // SORT-1b: add this parameter  ->  , sortOrder: SortOrder = 'asc'
 ): { items: BreedListItem[]; filteredCount: number } => {
+  // SORT-1c: uncomment  (1 = A-Z, -1 = Z-A)
+  // const dir = sortOrder === 'asc' ? 1 : -1;
   const normalizedQuery = filters.searchQuery.trim().toLowerCase();
   const buckets = new Map<string, BreedSummary[]>();
   let filteredCount = 0;
@@ -136,6 +142,8 @@ export const buildGroupedBreedList = (
   }
 
   const orderedGroups = [...groups].sort((a, b) => a.name.localeCompare(b.name));
+  // SORT-1d: swap the line above for this one (sorts group headers too)
+  // const orderedGroups = [...groups].sort((a, b) => a.name.localeCompare(b.name) * dir);
   const seenGroupIds = new Set<string>();
   const items: BreedListItem[] = [];
 
@@ -144,6 +152,8 @@ export const buildGroupedBreedList = (
     if (!groupBreeds || groupBreeds.length === 0) continue;
     seenGroupIds.add(group.id);
     groupBreeds.sort((a, b) => a.name.localeCompare(b.name));
+    // SORT-1e: swap the line above for this one
+    // groupBreeds.sort((a, b) => a.name.localeCompare(b.name) * dir);
     items.push({
       type: 'header',
       id: `header-${group.id}`,
@@ -160,6 +170,8 @@ export const buildGroupedBreedList = (
   for (const [groupId, groupBreeds] of buckets.entries()) {
     if (seenGroupIds.has(groupId) || groupBreeds.length === 0) continue;
     groupBreeds.sort((a, b) => a.name.localeCompare(b.name));
+    // SORT-1e: swap the line above for this one
+    // groupBreeds.sort((a, b) => a.name.localeCompare(b.name) * dir);
     const fallbackName = groupBreeds[0]?.groupName ?? 'Other Breeds';
     items.push({
       type: 'header',

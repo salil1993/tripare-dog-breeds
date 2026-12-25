@@ -6,6 +6,7 @@ import {
   buildGroupedBreedList,
   countActiveFilters,
   extractPopularTemperaments,
+  // SORT-2a: uncomment  ->  SortOrder,
 } from '../utils/filtering';
 import { useDebouncedValue } from './useDebouncedValue';
 
@@ -18,6 +19,7 @@ export interface FilteredBreedsResult {
   popularTemperaments: string[];
 }
 
+// SORT-2b: add the parameter  ->  (sortOrder: SortOrder = 'asc')
 export const useFilteredBreeds = (): FilteredBreedsResult => {
   const breedsById = useBreedStore((s) => s.breedsById);
   const breedIds = useBreedStore((s) => s.breedIds);
@@ -60,8 +62,8 @@ export const useFilteredBreeds = (): FilteredBreedsResult => {
   );
 
   const { items, filteredCount } = useMemo(
-    () => buildGroupedBreedList(breeds, groups, effectiveFilters),
-    [breeds, groups, effectiveFilters]
+    () => buildGroupedBreedList(breeds, groups, effectiveFilters /* SORT-2c: , sortOrder */),
+    [breeds, groups, effectiveFilters /* SORT-2d: , sortOrder */]
   );
 
   const activeFilterCount = useMemo(() => countActiveFilters(filters), [filters]);
